@@ -1,0 +1,43 @@
+{
+  "name": "dragonfly-agent",
+  "displayName": "Dragonfly Agent",
+  "publisher": "dragonfly-local",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "dragonfly.connect",
+        "title": "Dragonfly: connect"
+      },
+      {
+        "command": "dragonfly.plan",
+        "title": "Dragonfly: plan"
+      },
+      {
+        "command": "dragonfly.review",
+        "title": "Dragonfly: review"
+      },
+      {
+        "command": "dragonfly.verify",
+        "title": "Dragonfly: verify"
+      },
+      {
+        "command": "dragonfly.approve",
+        "title": "Dragonfly: approve"
+      },
+      {
+        "command": "dragonfly.cancel",
+        "title": "Dragonfly: cancel"
+      }
+    ]
+  }
+}

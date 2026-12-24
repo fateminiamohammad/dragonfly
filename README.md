@@ -1,8 +1,31 @@
 # Dragonfly
 
 **An open-source System One decision model.** You send a document and typed questions; you get back calibrated
-probabilities for every possible answer, in **one forward pass**. Dragonfly never generates text, which is why it can
+probabilities for every possible answer, in **one forward pass**. NA Dragonfly never generates text, which is why it can
 answer in milliseconds where an LLM takes seconds.
+
+The optional [Unified Chat selector](agent/README.md#manual-inference-paths)
+lets you choose between NA Dragonfly for non-autoregressive decisions and Dragonfly Core for Gemma generation.
+You can compare an experimental NA checkpoint on the same input while keeping the current model as the default.
+Connect another application using the [ASP.NET Core MVC API](api/README.md)
+for local OpenAI-compatible streaming chat, [images and files](api/README.md#images-and-documents)
+and [NA decisions](api/README.md#na-decisions). Choose Atlas or Forge for
+Core, or Swift, Prism or Circuit for typed decisions. Core can select
+[subject specialists](agent/README.md#specialist-routing) without changing the default.
+[Step-by-step workflows](agent/README.md#step-by-step-workflows) split
+complex goals, switch approved adapters on one base, and show each task,
+review and result in a compact timeline.
+Core can [reuse skills](agent/README.md#saved-skills) from text or a
+SKILL.md file and [inspect screenshot text and controls](agent/README.md#screenshot-reading).
+In Core, [choose an adapter](agent/README.md#adapter-routing) automatically
+by subject or force an approved version. The guide compares strengths
+and explains which combinations passed, including
+[petroleum checks](docs/TRAINING.md#petroleum-and-adapter-comparisons).
+The [software development trials](docs/TRAINING.md#software-development-trials)
+compare code generation and decision accuracy separately.
+Use [dashboard navigation](agent/README.md#unified-chat) to reach the model test,
+benchmarks, vision training, chat and [engineering results](docs/TRAINING.md#engineering-trials).
+Both chat and decisions support [multiple attachments](agent/README.md#local-attachments).
 
 Dragonfly is an open alternative to [TypeSafe's Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
 and builds on ideas from [Kev](https://github.com/jaredpalmer/kev). It speaks the same `/v1/systemone` API, so existing
@@ -265,6 +288,22 @@ The core is Apache-2.0. Plugins are separate, so they can be **open or closed so
 See [docs/PLUGINS.md](docs/PLUGINS.md), [plugins/example-python](plugins/example-python) and
 [plugins/example-grpc](plugins/example-grpc).
 
+## Optional local assistant
+
+[Unified Chat](agent/README.md#unified-chat) handles text, code, math, images
+and [PDF, Word and Excel attachments](agent/README.md#local-attachments)
+in one local conversation. It supports [incremental fine-tuning](docs/TRAINING.md#dragonfly-unified-12b)
+from the active approved version and retains coding Adapter 2 for recovery.
+An improved Gemma adapter can [suggest labels for NA Dragonfly training](docs/TRAINING.md#gemma-as-a-teacher-for-na-dragonfly)
+with human review.
+[Agent mode](agent/README.md#agent-mode) coordinates independent jobs,
+Python checks and reviewable registered project work.
+[Chat tools](agent/README.md#chat-tools) add web search, page reading,
+project files, Git history, sandboxed shell and Python, and MCP calls.
+Choose Manual or Auto approval per tool.
+The [local setup guide](docs/LOCAL_DEVELOPMENT.md#local-coding-model-demo)
+also covers separate model tests, benchmark reports and image labeling.
+
 ## Repository
 
 | Path | Contents |
@@ -273,16 +312,18 @@ See [docs/PLUGINS.md](docs/PLUGINS.md), [plugins/example-python](plugins/example
 | `perception-service/` | Python package `perception`: images and audio to text (CTC ASR, PP-OCR, SigLIP-2) |
 | `backend/` | NestJS API: auth, keys, usage, model proxy |
 | `ui/` | React dashboard |
+| `agent/` | Optional coding worker, developer tools, adapter training and vision dashboard |
 | `proto/` | gRPC plugin protocol |
 | `plugins/` | example plugins (Python and gRPC) |
 | `bench/`, `scripts/` | benchmarks, data download, Hugging Face publishing |
 | `nginx/`, `ops/`, `docker/` | edge proxy, deploy/TLS/monitoring, environment template |
-| `docs/` | architecture, plugins, deployment |
+| `docs/` | architecture, plugins, deployment; also served in the UI under **Docs** |
 
 ## Documentation
 
 | Doc | Covers |
 |---|---|
+| [docs/OVERVIEW.md](docs/OVERVIEW.md) | **the project at a glance**: services, shared Redis state, key and training flows, CI/CD, repo map, database |
 | [docs/ALGORITHM.md](docs/ALGORITHM.md) | **how it works, visually**: diagrams of every step |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | services, hot path, model design, cascade, calibration |
 | [docs/MODEL.md](docs/MODEL.md) | tiers, data, training and evaluation, metrics, results, speed |

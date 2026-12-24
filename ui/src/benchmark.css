@@ -1,0 +1,23 @@
+.dashboard-links { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px 17px }
+.dashboard-links a { color:#a6f4d6; font-size:14px; text-decoration:none; padding:5px 0; font-weight:550 }
+.dashboard-links a:hover,.dashboard-links a:focus-visible { text-decoration:underline }
+@media(max-width:860px){.dashboard-links{width:100%;margin:0;gap:4px 16px}}
+.bench .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:26px 0 16px }
+.bench label { margin-left:auto; font-size:14px }
+.bench select { color:inherit; background:white; font:inherit; padding:10px; border-radius:8px; border:1px solid #bbcfc9 }
+.filters [aria-pressed=true] { color:white; background:#096852 }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+.stats section, .chart { padding:22px }
+.stats strong { display:block; font-size:30px; font-variant-numeric:tabular-nums; color:#096852 }
+.bench h2 { margin:12px 0 }
+.chart h2 { margin-top:0 }
+.chart p { font-size:13px; margin-top:18px }
+.score { display:grid; grid-template-columns:90px 1fr 65px 60px; gap:12px; align-items:center; margin:16px 0; font-variant-numeric:tabular-nums }
+.score meter { width:100%; height:25px }
+.score meter::-webkit-meter-optimum-value { background:#568199 }
+.score:last-of-type meter::-webkit-meter-optimum-value { background:#078465 }
+.bench .table { margin-top:10px }
+.bench details { white-space:pre-wrap; min-width:125px; max-width:340px }
+.bench summary { cursor:pointer; font-weight:600 }
+.bench .hit { color:#07674c }
+@media(max-width:680px){.stats{grid-template-columns:1fr;gap:0}.filters label{margin:8px 0}.score{grid-template-columns:75px 1fr 50px 48px;gap:6px;font-size:13px}.chart{padding:12px}header span{display:none}}

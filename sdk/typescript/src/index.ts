@@ -11,6 +11,8 @@
  *   if (d.urgent.value) route(d.intent.value);   // d.intent.value: 'refund' | 'delivery' | 'other'
  */
 
+export * from './agent.js';
+
 export interface Question<V> {
   readonly spec: Record<string, unknown>;
   /** phantom: the TypeScript type of the answer's value */

@@ -5,6 +5,7 @@
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
+    "agent:demo": "npm --prefix ../ui run build:demo && ts-node src/agent-demo.ts",
     "build": "nest build",
     "start": "nest start",
     "start:dev": "nest start --watch",

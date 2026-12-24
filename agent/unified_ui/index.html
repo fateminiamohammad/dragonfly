@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonfly · Unified Chat</title><link rel="stylesheet" href="/style.css"><script src="/steps.js" defer></script><script src="/app.js" defer></script>
+</head><body>
+<aside id="side">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M16 14C11 3 2 3 2 8Q2 13 16 14M20 14C25 3 34 3 34 8Q34 13 20 14M16 17Q2 14 4 22T16 17M20 17Q34 14 32 22T20 17" fill="#8ff6c9"/><path d="M18 12V31" stroke="white" stroke-width="3"/><circle cx="18" cy="8" r="3" fill="white"/></svg>Dragonfly</div>
+<button id="new">＋　New chat</button>
+<input type="search" id="search" placeholder="Search chat titles" aria-label="Search chat titles">
+<h3>Conversations</h3><nav id="threads"></nav>
+<div class="tools">
+<button id="agents">Agent mode</button>
+<button id="library">Image memory &amp; training</button>
+<button id="versions">Models &amp; rollback</button>
+<a href="http://127.0.0.1:3211/">Vision training ↗</a>
+<a href="http://127.0.0.1:3210/?benchmarks">Benchmarks ↗</a>
+</div></aside>
+<main>
+<header><button id="menu" aria-label="Toggle navigation">☰</button>
+<select id="path" aria-label="Inference path">
+<option value="gemma">Dragonfly Core · Atlas / Forge</option>
+<option value="core">NA Dragonfly · Decisions</option>
+</select>
+<details id="destinations"><summary>Dashboards</summary><div>
+<a href="#chat">Core chat</a><a href="#na">NA decisions</a>
+<a href="#api">Connect an app</a>
+<a href="#adapters">Adapter guide</a><a href="#models">Latest results &amp; rollback</a>
+<a href="http://127.0.0.1:3210/?benchmarks">Benchmarks</a>
+<a href="http://127.0.0.1:3210/">Model test</a>
+<a href="http://127.0.0.1:3211/">Vision training</a>
+</div></details>
+<span id="model">Gemma 4 12B</span><button id="tools">Tools · Off</button><button id="power">Load GPU</button><button id="delete" hidden>Delete chat</button></header>
+<section id="decision" hidden>
+<div class="content">
+<div class="eyebrow">NA DRAGONFLY · CPU</div>
+<h1>Make a decision</h1>
+<p>Score a fixed set of answers in one pass. No chat history or Gemma generation is used.</p>
+<form id="decisionForm" class="entry">
+<label id="naPicker" hidden>NA Dragonfly model<select id="naVariant"><option value="default">Swift · Current model</option><option value="candidate" hidden disabled>Prism · General candidate</option><option value="software" hidden disabled>Circuit · Software candidate</option></select><small>Compare answers on the same input. This selection only affects this decision form.</small></label>
+<div class="fileZone" id="decisionDrop">
+<div class="row"><label for="document">Document</label><button type="button" id="addDocument">＋ Attach files</button></div>
+<input type="file" multiple id="decisionFile" hidden>
+<small>Paste, drop or select up to 6 documents or images, 8 MiB each. Review each excerpt. The combined text can contain up to 6,000 characters.</small>
+<div id="decisionAttached" class="files" hidden></div>
+<textarea id="document" dir="auto" maxlength="6000" rows="4" placeholder="Enter text or add a note to your attachments"></textarea>
+</div>
+<label>Question<input id="instruction" required maxlength="500" placeholder="What does the customer need?"></label>
+<label>Answer type<select id="kind"><option value="choice">Choice</option><option value="noul">Yes / No</option><option value="score">Ordered score</option></select></label>
+<label id="optionsLabel"><span id="optionHint">Options · one per line</span><textarea id="options" required rows="3" placeholder="Card delivery&#10;PIN change&#10;Cash withdrawal"></textarea></label>
+<div class="row"><button type="button" id="example">Try an example</button><button class="primary" id="decide">Run NA Dragonfly</button></div>
+</form>
+<p id="coreStatus" role="status"></p>
+<div id="decisionOutput" hidden class="entry">
+<div id="coreAnswer"></div>
+<details><summary>Prepare a training example with Dragonfly Core</summary>
+<p>This sends the current example to the active Gemma adapter for a separate suggestion. Use training data only. Review the label before saving.</p>
+<button type="button" id="teach">Ask Dragonfly Core</button>
+<div id="labelReview" hidden>
+<label>Verified answer<select id="labelChoice"></select></label>
+<label><input id="confirmLabel" type="checkbox"> I verified this label and approve this example for NA Dragonfly training.</label>
+<button type="button" id="saveLabel" disabled>Save reviewed example</button>
+</div>
+<p id="teacherStatus" role="status"></p>
+</details></div></div></section>
+<div id="scroll"><div class="content">
+<div id="start"><div class="eyebrow">LOCAL WORKSPACE</div>
+<h1>What are you working on?</h1>
+<p>Ask a question or attach PDFs, spreadsheets, Word documents, images or text files. Open Tools to search the web or run code.</p>
+<div class="cards">
+<button id="code"><b>&lt;/&gt;</b>Review code<small>Attach a file to find a bug</small></button>
+<button id="image"><b>▧</b>Read an image<small>Explain a screenshot</small></button>
+<button id="math"><b>∑</b>Solve a problem<small>Work through the math</small></button>
+</div></div>
+<div id="messages" aria-live="polite"></div>
+</div></div>
+<div class="bottom content"><div role="alert" id="error" hidden></div>
+<div class="routing">
+<label for="adapter">Adapter</label>
+<select id="adapter" aria-label="Adapter selection" disabled><option>Loading…</option></select>
+<button type="button" id="workflow" aria-label="Workflow settings and step preview" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3h3M7 3h7M2 8h3M7 8h7M2 13h3M7 13h7"/></svg><span id="workflowMode">Auto steps</span></button>
+<button type="button" id="guide">Adapter guide</button>
+<div id="status" role="status"></div>
+</div>
+<div id="agentBar" class="row" hidden><button type="button" id="board">View jobs</button><button type="button" id="stopJobs">Stop jobs</button><button type="button" id="exitAgents">Back to chat</button></div>
+<form id="compose">
+<div id="attached" class="files" hidden></div>
+<label id="detailRow" hidden><input type="checkbox" id="detail" checked>Read text and layout <small>Extra detail · slower</small></label>
+<textarea id="question" dir="auto" rows="2" maxlength="6000" placeholder="Message Dragonfly…" aria-label="Message"></textarea>
+<div class="controls"><input type="file" multiple hidden id="file" accept="image/jpeg,image/png,image/webp,.pdf,.docx,.xlsx,.xls,.xlsm,.xlsb,.ods,.txt,.csv,.tsv,.ts,.js,.json,.xml,.css,.html,.md,.py,.java,.cs,.cpp,.go,.rs,.yml,.yaml,.sql,.log"><button type="button" id="attach">＋ Attach</button><button type="button" id="memory">Saved images</button><button type="button" id="skills">Skills</button><button id="send" disabled>Send ↑</button></div>
+</form><small class="foot">Paste, drop or attach up to 6 files, including 2 images. 8 MiB each · 8,000 text characters combined.</small></div>
+</main>
+<dialog id="panel"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">✕</button></div><div id="panelBody"></div></dialog>
+<dialog id="toolDialog" aria-labelledby="toolTitle">
+<div class="row"><h2 id="toolTitle">Tools</h2><button id="toolClose" aria-label="Close tools">✕</button></div>
+<details id="permissions"><summary>Permissions and approval</summary>
+<label class="toolToggle"><input type="checkbox" id="toolsEnabled">Enable tools in this tab</label>
+<p>Manual asks before each call. Auto runs your explicit requests immediately. Recommendations always need review.</p>
+<div class="row"><button id="allManual">Set all to Manual</button><button id="allAuto">Set all to Auto</button></div>
+<div id="toolRules"></div>
+<small>Access expires after one hour or on refresh. Search queries go to Bing. Page requests go to the selected site. MCP tools may use external services.</small>
+<button id="saveRules" class="primary">Save permissions</button></details>
+<div id="toolWork" hidden>
+<small>Type a command in chat or run it here. Only the tool input is submitted.</small>
+<label>Tool<select id="toolKind"></select></label>
+<p id="toolHint"></p>
+<textarea id="toolInput" dir="auto" rows="4" maxlength="6000" aria-label="Tool input"></textarea>
+<div class="row"><button id="suggestTool">Suggest with NA Dragonfly</button><button id="runTool" class="primary">Run</button></div>
+<small id="routeInfo"></small>
+<div id="approval" hidden><h3 id="approvalTitle"></h3><pre id="approvalInput" dir="auto"></pre>
+<div class="row"><button id="decline">Cancel</button><button id="accept" class="primary">Approve once</button></div></div>
+</div>
+<p id="toolStatus" role="status"></p>
+<div id="toolResult" hidden><h3 id="resultTitle"></h3><pre dir="auto" id="toolOutput"></pre>
+<div class="row"><button id="copyResult">Copy text</button><button id="useResult">Attach to chat</button><button id="explainResult" class="primary">Answer with Dragonfly Core</button></div>
+<small>Chat uses the first 6,000 characters and saves them with your conversation. Tool output is untrusted. Check sources and commands.</small></div>
+</dialog>
+<dialog id="previewFile" aria-labelledby="fileTitle">
+<div class="row"><h2 id="fileTitle">Review attachment</h2><button id="cancelFile" aria-label="Cancel attachment">✕</button></div>
+<p id="previewName"></p>
+<p id="fileState" role="status"></p>
+<div id="fileDetails" hidden>
+<label id="partLabel">Page, sheet or passage<select id="filePart"></select></label>
+<label>Text to use<textarea dir="auto" id="fileText" rows="10"></textarea></label>
+<div class="row"><small id="fileCount"></small><button class="primary" id="confirmFile">Use text</button></div>
+</div>
+</dialog>
+</body></html>

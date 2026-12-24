@@ -1,0 +1,51 @@
+{
+  "database": "C:/DragonflyPrivate/agent.sqlite",
+  "local": {
+    "port": 1234,
+    "model": "gemma-4-12b-uncensored@q4_k_m",
+    "label": "Gemma 4 12B (Q4)",
+    "context": 8192,
+    "maxTokens": 4096,
+    "lmStudioLoadBudget": { "minFreeVRAMMiB": 9216, "minFreeRAMMiB": 4096 }
+  },
+  "allowTeacher": false,
+  "projects": {
+    "demo": {
+      "localModels": {
+        "small": {
+          "port": 1234,
+          "model": "gemma-4-e2b-uncensored-hauhaucs-aggressive",
+          "label": "Gemma 4 E2B (low memory)",
+          "context": 8192,
+          "lmStudioLoadBudget": { "minFreeVRAMMiB": 6656, "minFreeRAMMiB": 3072 }
+        }
+      },
+      "owners": [
+        "replace-with-backend-user-id"
+      ],
+      "root": "C:/DragonflyPrivate/demo",
+      "file": "solution.py",
+      "apply": false,
+      "trainingAllowed": false,
+      "image": "sha256:replace-with-local-python-image-id",
+      "tests": [
+        {
+          "function": "add",
+          "args": [
+            3,
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "function": "add",
+          "args": [
+            -1,
+            4
+          ],
+          "expected": 3
+        }
+      ]
+    }
+  }
+}

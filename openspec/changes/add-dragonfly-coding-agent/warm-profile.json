@@ -1,0 +1,48 @@
+{
+  "model": "gemma4-26b-a4b-qat-uncensored-hauhaucs-balanced-mtp",
+  "revision": "3c13133469e431312fffb8b1d9c85ae42199e6bb5746ea1da84e8ddf2097d73c",
+  "initialState": "resident",
+  "core": "dragonfly-s2",
+  "suite": "3d1303d435e32f399b18d4225aadaf6782a965a30132beb429d40b9542a7a65f",
+  "image": "sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732",
+  "temperature": 0,
+  "maxTokens": 2048,
+  "results": [
+    {
+      "case": "stable-unique",
+      "mode": "fixed",
+      "passed": true,
+      "inference": 7.766,
+      "tokens": 826,
+      "completionTokens": 703,
+      "seconds": 9.23,
+      "hostReadBytes": 34570752,
+      "hostWriteBytes": 204596224
+    },
+    {
+      "case": "time-display",
+      "mode": "fixed",
+      "passed": true,
+      "inference": 9.569,
+      "tokens": 1241,
+      "completionTokens": 1111,
+      "seconds": 10.955,
+      "hostReadBytes": 48875520,
+      "hostWriteBytes": 292455424
+    },
+    {
+      "case": "handle",
+      "mode": "fixed",
+      "passed": true,
+      "inference": 8.681,
+      "tokens": 1143,
+      "completionTokens": 1023,
+      "seconds": 10.181,
+      "hostReadBytes": 21570560,
+      "hostWriteBytes": 218465280
+    }
+  ],
+  "gpuPeakMiB": 22511,
+  "minAvailableRAMBytes": 12057497600,
+  "subsequentOutputTokensPerSecond": 116.932
+}

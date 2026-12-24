@@ -1,0 +1,124 @@
+{
+  "context": 8192,
+  "parallel": 4,
+  "profiles": {
+    "cold": {
+      "model": "gemma-4-12b-uncensored@q4_k_m",
+      "revision": "76c9f7f175015e6d05380205253e0fb1b8391d8c42d851c2b5b201c4a090c341",
+      "initialState": "unloaded",
+      "core": "dragonfly-s2",
+      "suite": "3d1303d435e32f399b18d4225aadaf6782a965a30132beb429d40b9542a7a65f",
+      "image": "sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732",
+      "temperature": 0,
+      "maxTokens": 2048,
+      "results": [
+        {
+          "case": "stable-unique",
+          "mode": "fixed",
+          "passed": true,
+          "inference": 16.024,
+          "tokens": 544,
+          "completionTokens": 421,
+          "seconds": 17.177,
+          "hostReadBytes": 525592576,
+          "hostWriteBytes": 70301184
+        },
+        {
+          "case": "time-display",
+          "mode": "fixed",
+          "passed": false,
+          "failure": "incomplete_reply",
+          "seconds": 27.58,
+          "hostReadBytes": 39940096,
+          "hostWriteBytes": 312142848
+        }
+      ],
+      "gpuPeakMiB": 11453,
+      "minAvailableRAMBytes": 16131854336,
+      "subsequentOutputTokensPerSecond": null
+    },
+    "warm": {
+      "model": "gemma-4-12b-uncensored@q4_k_m",
+      "revision": "76c9f7f175015e6d05380205253e0fb1b8391d8c42d851c2b5b201c4a090c341",
+      "initialState": "resident",
+      "core": "dragonfly-s2",
+      "suite": "3d1303d435e32f399b18d4225aadaf6782a965a30132beb429d40b9542a7a65f",
+      "image": "sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732",
+      "temperature": 0,
+      "maxTokens": 2048,
+      "results": [
+        {
+          "case": "stable-unique",
+          "mode": "fixed",
+          "passed": true,
+          "inference": 6.228,
+          "tokens": 544,
+          "completionTokens": 421,
+          "seconds": 7.524,
+          "hostReadBytes": 12726272,
+          "hostWriteBytes": 19289600
+        },
+        {
+          "case": "time-display",
+          "mode": "fixed",
+          "passed": false,
+          "failure": "incomplete_reply",
+          "seconds": 28.716,
+          "hostReadBytes": 128053760,
+          "hostWriteBytes": 73243648
+        }
+      ],
+      "gpuPeakMiB": 11435,
+      "minAvailableRAMBytes": 15117324288,
+      "subsequentOutputTokensPerSecond": null
+    },
+    "long": {
+      "model": "gemma-4-12b-uncensored@q4_k_m",
+      "revision": "76c9f7f175015e6d05380205253e0fb1b8391d8c42d851c2b5b201c4a090c341",
+      "initialState": "resident",
+      "core": "dragonfly-s2",
+      "suite": "3d1303d435e32f399b18d4225aadaf6782a965a30132beb429d40b9542a7a65f",
+      "image": "sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732",
+      "temperature": 0,
+      "maxTokens": 4096,
+      "results": [
+        {
+          "case": "stable-unique",
+          "mode": "fixed",
+          "passed": true,
+          "inference": 5.934,
+          "tokens": 544,
+          "completionTokens": 421,
+          "seconds": 6.952,
+          "hostReadBytes": 3790336,
+          "hostWriteBytes": 27309056
+        },
+        {
+          "case": "time-display",
+          "mode": "fixed",
+          "passed": true,
+          "inference": 39.766,
+          "tokens": 2942,
+          "completionTokens": 2812,
+          "seconds": 40.931,
+          "hostReadBytes": 395437056,
+          "hostWriteBytes": 723160064
+        },
+        {
+          "case": "handle",
+          "mode": "fixed",
+          "passed": true,
+          "inference": 7.856,
+          "tokens": 676,
+          "completionTokens": 556,
+          "seconds": 9.01,
+          "hostReadBytes": 1860608,
+          "hostWriteBytes": 40354816
+        }
+      ],
+      "gpuPeakMiB": 11436,
+      "minAvailableRAMBytes": 13087547392,
+      "subsequentOutputTokensPerSecond": 70.724
+    }
+  }
+}

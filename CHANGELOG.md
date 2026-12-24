@@ -4,6 +4,63 @@ All notable changes to this project. The plugin API (`dragonfly.plugins.api.API_
 
 ## [Unreleased]: v0.2.0
 
+### Optional local assistant
+- Added a local [ASP.NET Core MVC API](api/README.md) for model discovery,
+  streaming chat and [local uploads](api/README.md#images-and-documents).
+  Atlas uses dashboard Auto steps, including for the `dragonfly-core` alias.
+  Forge always plans. Swift, Prism and Circuit serve [typed NA decisions](api/README.md#na-decisions)
+  with every option probability. See **Dashboards → Connect an app**.
+- Enabled [subject-scoped adapters](agent/README.md#specialist-routing)
+  for Auto and matching step overrides while keeping promotion checks.
+- Added [step-by-step workflows](agent/README.md#step-by-step-workflows)
+  to Core chat with automatic planning, per-step adapter choices,
+  shared results, cross-adapter review and a collapsible timeline.
+  Users can approve an optional search, change a queued adapter or stop.
+  Inconclusive reviews get one retry and a visible warning if unresolved.
+- Added [saved skills](agent/README.md#saved-skills) for Core replies and
+  local agent roles, including reviewed SKILL.md imports.
+- Added [screenshot reading](agent/README.md#screenshot-reading) with
+  detailed vision, local text recognition, selectable regions and possible
+  controls. Added screenshot trial comparisons, a GPU busy warning and a
+  retry action for the latest failed turn.
+- Added the [Adapter guide](agent/README.md#adapter-routing), subject scores,
+  Auto, manual selection and validated LoRA combinations for Core chat and
+  local agent jobs. Replies identify the weights used on one resident base.
+- Added [petroleum comparisons](docs/TRAINING.md#petroleum-and-adapter-comparisons)
+  for drilling, production and reservoir engineering. Regressions block
+  promotion even when a specialty improves.
+- Linked all local dashboards and added direct links for Core, NA and
+  [latest results](agent/README.md#unified-chat). Engineering reports
+  compare four subjects and guard against aggregate regressions.
+- Added [multiple files and images](agent/README.md#local-attachments)
+  per message or decision via file picker, drop or paste. Remove items
+  independently and review each extracted passage before sending. Vision
+  training now queues images for individual labeling.
+- Added a separate NA software checkpoint option and parent comparisons
+  for evaluated Core adapters in [software development trials](docs/TRAINING.md#software-development-trials).
+- Added [PDF, Word, Excel and image attachments](agent/README.md#local-attachments)
+  to chat and NA decisions, including local OCR, page and sheet selection
+  and editable previews.
+- Added an optional [NA Dragonfly checkpoint comparison](agent/README.md#manual-inference-paths)
+  in the decision form. The operator configures the candidate with DF_NA_CANDIDATE.
+- Added [chat tools](agent/README.md#chat-tools) with per-tool Manual or Auto
+  approval, NA Dragonfly recommendations, text results and clickable links.
+  Added authenticated inspection of registered project files and Git history.
+- Added [manual selection](agent/README.md#manual-inference-paths) between
+  Dragonfly Core and non-autoregressive NA Dragonfly, with per-option
+  probabilities and optional reviewed Gemma labels for offline NA Dragonfly training.
+- Added [Agent mode](agent/README.md#agent-mode) with local planning, a live
+  job board, Docker checks, cancellation and optional registered project runs.
+- Added [Unified Chat](agent/README.md#unified-chat) with image and text
+  attachments, local history, corrections, incremental training from the
+  active approved adapter, reviewed replay and protected Adapter 2 recovery,
+  comparison checks and explicit model approval and rollback.
+- Added a [coding model demo](docs/LOCAL_DEVELOPMENT.md#local-coding-model-demo)
+  with model selection, isolated Python checks and a benchmark dashboard.
+- Added [Gemma adapter comparisons](agent/README.md#compare-two-gemma-adapters)
+  with offline reports and a separate [Vision Training Dashboard](agent/README.md#vision-training-dashboard)
+  for labeling images, training adapters and comparing held-out answers.
+
 ### Models
 - Tier M on Qwen3-4B with a LayerNorm in the pointer head (stable 4B training); tier S2 distilled from it. Both
   trained on mix-v1 (32.9k questions). decision-v2: cascade 76.6% → 84.4%, typed-decisions 79.2%.
@@ -25,6 +82,12 @@ All notable changes to this project. The plugin API (`dragonfly.plugins.api.API_
   limit), `human-review` (Redis queue of unsure answers), `webhook-audit` (webhook / Slack / JSONL with filters and
   retries) and `llm-escalation` (any OpenAI-compatible LLM for unsure answers, marked `tier: "llm"`).
 - Backend `/api/review` and a UI **Review** page: label unsure decisions and export them as training JSONL.
+
+### Docs
+- `docs/OVERVIEW.md`: the whole project in diagrams (services, Redis keys with their writers and readers, API key and
+  specialist-training sequences, data-to-serving pipeline, CI/CD, repository map, database).
+- UI **Docs** page: every page of `docs/`, rendered with its Mermaid diagrams and images, GitHub-compatible anchors,
+  and links between pages that stay in the UI. Loaded on demand; a test fails on any broken link between pages.
 
 ### Data
 - `scripts/build_mix.py`: the mix-v1 training set (32.9k questions), deduplicated and screened against every test split.

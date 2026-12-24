@@ -3,9 +3,9 @@ name: backend and ui CI
 on:
   push:
     branches: [main]
-    paths: ["backend/**", "ui/**", "sdk/typescript/**", ".github/workflows/web-ci.yml"]
+    paths: ["backend/**", "ui/**", "docs/**", "sdk/typescript/**", ".github/workflows/web-ci.yml"]
   pull_request:
-    paths: ["backend/**", "ui/**", "sdk/typescript/**", ".github/workflows/web-ci.yml"]
+    paths: ["backend/**", "ui/**", "docs/**", "sdk/typescript/**", ".github/workflows/web-ci.yml"]
   workflow_dispatch:
 
 concurrency:

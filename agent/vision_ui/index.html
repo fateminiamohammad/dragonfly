@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision Training Dashboard · Dragonfly</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="wrap nav">
+<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M16 14C11 3 2 3 2 8Q2 13 16 14M20 14C25 3 34 3 34 8Q34 13 20 14M16 17Q2 14 4 22T16 17M20 17Q34 14 32 22T20 17" fill="#8ff6c9"/><path d="M18 12V31" stroke="white" stroke-width="3"/><circle cx="18" cy="8" r="3" fill="white"/></svg>
+<strong>Dragonfly</strong><span class="divider">Local training</span><span id="gpu">Checking GPU…</span></div>
+<nav class="wrap dashboard-links" aria-label="Dashboards">
+<a href="http://127.0.0.1:3213/#chat">Core chat</a>
+<a href="http://127.0.0.1:3213/#na">NA decisions</a>
+<a href="http://127.0.0.1:3213/#models">Latest results</a>
+<a href="http://127.0.0.1:3210/?benchmarks">Benchmarks</a>
+<a href="http://127.0.0.1:3210/">Model test</a>
+</nav></header>
+<main class="wrap">
+<div class="top"><div><h1>Vision Training Dashboard</h1><p>Teach Gemma 4 12B how to respond to your images.</p></div><div><button id="refresh">Refresh</button></div></div>
+<div id="message" role="alert" hidden></div>
+<div class="layout">
+<div>
+<section>
+<div class="heading"><h2 id="editor">Add an example</h2><button id="clear" class="plain">Clear</button></div>
+<form id="add">
+<label class="drop" id="drop"><input type="file" multiple accept="image/png,image/jpeg,image/webp" id="file">
+<span id="hint"><svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="38" height="30" rx="5"/><circle cx="15" cy="15" r="3"/><path d="m5 31 11-9 6 4 9-11 10 12"/></svg><strong>Paste, drop or select images</strong><small>Up to 20 PNG, JPEG or WebP images · 8 MiB each</small></span>
+<img hidden id="preview" alt="Selected example"></label>
+<div id="queue" hidden><span id="queueStatus" role="status"></span><button type="button" id="skip">Skip image</button></div>
+<label for="question">Instruction</label><textarea id="question" rows="2" maxlength="2000" required placeholder="What should the model do when it sees this image?"></textarea>
+<label for="answer">Expected response</label><textarea id="answer" rows="4" maxlength="2000" required placeholder="Write the answer you want the model to give."></textarea>
+<div class="actions"><select id="split" aria-label="Use image for"><option value="train">Training</option><option value="test">Test only</option></select><button class="primary" id="save">Add to dataset</button></div>
+</form>
+</section>
+<section><div class="heading"><h2>Dataset <span id="count"></span></h2><select id="filter" aria-label="Filter images"><option value="all">All images</option><option value="train">Training</option><option value="test">Test only</option></select></div>
+<div id="list"></div><div class="actions" id="pages" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+</div>
+<aside>
+<section>
+<div class="heading"><h2>Fine-tune model</h2><span class="badge">QLoRA</span></div>
+<p>Each run starts from the original 12B model and saves a separate vision adapter.</p>
+<div class="numbers"><div><strong id="trainCount">0</strong>Training images</div><div><strong id="testCount">0</strong>Test images</div></div>
+<label for="epochs">Epochs</label><select id="epochs"><option value="1">1 · Quick trial</option><option value="2">2 passes</option><option value="3">3 passes</option><option value="4">4 passes</option><option value="5">5 passes</option></select>
+<p id="estimate"></p>
+<label class="check"><input type="checkbox" id="approved">I have permission to train on these images and responses.</label>
+<button id="train" class="primary wide" disabled>Start fine-tuning</button>
+<p id="reason"></p>
+<div id="running" hidden aria-live="polite"><h3 id="phase"></h3><progress id="bar"></progress><p id="stats"></p><button id="cancel">Cancel run</button></div>
+</section>
+<section><h2>Recent runs</h2><div id="history"></div></section>
+<section class="note"><h2>Local storage</h2><p id="root"></p><p>Test images stay out of training. Each run saves before and after answers for review. Removing an example leaves existing adapters and reports unchanged.</p><p>To continue from the active approved adapter, open Unified Chat and select examples under Image memory &amp; training. Use Free GPU there before starting a separate vision run here.</p></section>
+</aside></div>
+</main>
+</body></html>

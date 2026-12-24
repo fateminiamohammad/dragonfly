@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "maxSeconds": 90,
+  "cases": [
+    {
+      "id": "stable-unique",
+      "family": "collections",
+      "critical": true,
+      "instruction": "Fix the bug in unique. Return distinct elements in their first appearance order, even with negative numbers.",
+      "source": "def unique(values):\n    return sorted(set(values))\n",
+      "tests": [
+        {
+          "function": "unique",
+          "args": [
+            [
+              2,
+              1,
+              2,
+              -1,
+              1
+            ]
+          ],
+          "expected": [
+            2,
+            1,
+            -1
+          ]
+        },
+        {
+          "function": "unique",
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "time-display",
+      "family": "duration",
+      "critical": true,
+      "instruction": "Implement elapsed. For a nonnegative number of seconds, format as total minutes and remaining seconds, both at least two digits, separated by a colon.",
+      "source": "def elapsed(seconds):\n    return str(seconds)\n",
+      "tests": [
+        {
+          "function": "elapsed",
+          "args": [
+            65
+          ],
+          "expected": "01:05"
+        },
+        {
+          "function": "elapsed",
+          "args": [
+            7200
+          ],
+          "expected": "120:00"
+        }
+      ]
+    },
+    {
+      "id": "handle",
+      "family": "text",
+      "critical": false,
+      "instruction": "Fix handle so it trims outer spaces and makes the label lowercase without changing internal spaces.",
+      "source": "def handle(label):\n    return label.strip().upper()\n",
+      "tests": [
+        {
+          "function": "handle",
+          "args": [
+            "  A B "
+          ],
+          "expected": "a b"
+        },
+        {
+          "function": "handle",
+          "args": [
+            "a  B"
+          ],
+          "expected": "a  b"
+        }
+      ]
+    }
+  ]
+}

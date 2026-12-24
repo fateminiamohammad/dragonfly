@@ -114,6 +114,8 @@ services:
   ui:
     build:
       context: ./ui
+      additional_contexts:
+        docs: ./docs  # bundled into the Docs page
     container_name: dragonfly-ui
 
   nginx:

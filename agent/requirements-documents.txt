@@ -1,0 +1,3 @@
+defusedxml==0.7.1
+pypdfium2==5.16.0
+python-calamine==0.11.0

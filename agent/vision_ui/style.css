@@ -1,0 +1,69 @@
+:root{font:15px/1.5 system-ui,sans-serif;color:#142f36;background:#f3f7f6}
+*{box-sizing:border-box}
+a{color:#076851;font-size:14px;font-weight:600;margin-right:10px}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+header{color:white;background:#102e34}
+.wrap{width:min(1110px,93%);margin:auto}
+.nav,.top,.actions,.heading,.row,.numbers{display:flex;align-items:center;gap:14px}
+.nav{height:68px;font-size:19px}
+.divider{color:#bcd4d2;font-size:14px;border-left:1px solid #507071;padding-left:16px}
+#gpu{font-size:13px;color:#c1f4df;margin-left:auto}
+.top,.actions,.heading{justify-content:space-between}
+.top{margin:35px 0 24px}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}
+h2{font-size:19px;letter-spacing:-.35px}
+h3{font-size:15px;margin:12px 0 4px}
+p,small,#count{color:#52696e;font-weight:400;overflow-wrap:anywhere}
+p{margin-top:8px;font-size:14px}
+.top p{font-size:16px;margin-top:3px}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}
+.layout>*{min-width:0}
+section{padding:23px;background:white;border:1px solid #d5e3df;border-radius:15px;margin-bottom:20px;box-shadow:0 3px 10px #12463604}
+button,textarea,select{font:inherit;color:inherit;border:1px solid #bdd0cc;background:white;border-radius:8px;padding:10px 14px}
+button,select{cursor:pointer}
+button{font-weight:600}
+button:hover:enabled,.plain:hover:enabled{background:#edf9f4;border-color:#00866a}
+button:disabled{opacity:.5;cursor:default}
+.primary,.primary:hover:enabled{background:#076851;border-color:#076851;color:white;padding:12px 18px}
+.primary:hover:enabled{background:#054d3d}
+.plain{border:0;color:#096950;font-size:14px;padding:6px}
+.wide,textarea,#epochs,progress{width:100%}
+textarea{display:block;resize:vertical;min-height:68px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.drop{display:grid;place-items:center;position:relative;color:#126752;border:1.5px dashed #82bbaa;border-radius:12px;min-height:162px;background:#f1faf6;text-align:center;overflow:hidden}
+.drop:hover,.drag{background:#e4f6ee}
+.drop svg,.drop strong,.drop small{display:block;margin:4px auto}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop img{max-width:100%;max-height:290px;object-fit:contain}
+.drop:focus-within,:focus-visible{outline:3px solid #149879;outline-offset:2px}
+.actions{margin-top:20px;flex-wrap:wrap}
+.numbers{background:#f0f6f4;padding:14px;border-radius:10px;margin:20px 0}
+.numbers div{flex:1;color:#49625f;font-size:13px}
+.numbers div+div{border-left:1px solid #cddeda;padding-left:20px}
+.numbers strong{display:block;color:#0a6953;font-size:26px}
+.check{display:flex;align-items:flex-start;gap:9px;font-weight:400;margin:17px 0;color:#365354}
+.check input{accent-color:#08745b;width:17px;height:17px;flex:none}
+.badge{font-size:12px;font-weight:650;background:#daf5e9;color:#07634d;padding:4px 9px;border-radius:18px}
+.row,.run,#running{margin-top:16px;padding-top:16px;border-top:1px solid #e0e9e6}
+.row img{width:68px;height:68px;object-fit:cover;border-radius:8px}
+.row div{min-width:0;flex:1}
+.row strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row button{padding:5px;font-size:13px}
+.note{background:#eaf2f0}
+#root,code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+#message,.error{color:#952f20}
+#message{background:#ffe9e0;padding:12px 18px;margin-bottom:18px;border-radius:8px}
+progress{accent-color:#08745b}
+summary{cursor:pointer;color:#076851;font-weight:600}
+.run p{white-space:pre-wrap}
+#cancel{margin-top:12px;color:#962519}
+@media(max-width:780px){.layout{display:block}.divider{display:none}section{padding:16px}.row{gap:7px}.row img{width:44px;height:44px}.top{align-items:flex-start}.top button{font-size:13px;padding:7px}.nav{gap:7px}#gpu{font-size:11px}.actions{gap:6px}button,select{padding:9px}.primary{padding:10px}}
+
+.dashboard-links{display:flex;flex-wrap:wrap;gap:6px 22px;padding-bottom:12px}
+.dashboard-links a{color:#a6f4d6;font-size:14px;text-decoration:none;padding:4px 0;font-weight:550}
+.dashboard-links a:hover,.dashboard-links a:focus-visible{text-decoration:underline}
+
+#queue{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+#queueStatus{flex:1;overflow-wrap:anywhere;color:#2c6860}
+#skip{padding:5px 9px}

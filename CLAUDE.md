@@ -115,7 +115,7 @@ python scripts/e2e_media.py --password <ADMIN_PASSWORD>                         
 | `model-service/src/dragonfly/plugins/` | plugin API (`api.py`), host, gRPC client (`grpc_plugin.py`, `wire.py`) |
 | `model-service/src/dragonfly/training/` | `train.py`, `evaluate.py`, `calibrate.py` |
 | `backend/src/` | auth, keys, usage, model proxy, entities, migrations |
-| `ui/src/` | pages: Playground, Keys, Usage, Model; `api.ts`, `format.ts` |
+| `ui/src/` | pages: Playground, Media, Specialists, Flows, Batch, Review, Keys, Usage, Model, Docs; `api.ts`, `format.ts`; `docs.ts` (bundles `docs/` for the Docs page; the UI image needs the `docs` build context) |
 | `proto/dragonfly/plugin/v1/plugin.proto` | gRPC plugin protocol |
 | `plugins/example-python`, `plugins/example-grpc` | example plugins |
 | `bench/`, `scripts/` | benchmarks; `fetch_data.py`, `distill_targets.py`, `tune_cascade.py`, `e2e_media.py`, `publish_hf.py` |
@@ -158,6 +158,8 @@ python scripts/e2e_media.py --password <ADMIN_PASSWORD>                         
 ## Documentation
 
 - [README.md](README.md): overview, quick start, first results
+- [docs/OVERVIEW.md](docs/OVERVIEW.md): the whole project in diagrams (services, Redis keys, flows, CI/CD, repo map).
+  Every `docs/` page is also in the UI under **Docs**; `ui/src/docs.test.ts` fails on broken links between pages
 - [docs/ALGORITHM.md](docs/ALGORITHM.md): how it works, visually (Mermaid diagrams plus the tier M mask SVG)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): services, hot path, model design, cascade, calibration
 - [docs/MODEL.md](docs/MODEL.md): tiers, data, training/calibration/eval commands, metrics, results, speed

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { headline, pct } from '../format';
+import { renderMermaid } from '../mermaid';
 import type { Answer } from '../api';
 
 interface Step {
@@ -95,18 +96,13 @@ function toMermaid(flow: Flow, path: string[] = []): string {
   return lines.join('\n');
 }
 
-let renderCount = 0;
-
 function Diagram({ source }: { source: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState('');
   useEffect(() => {
     let cancelled = false;
-    import('mermaid')
-      .then(async ({ default: mermaid }) => {
-        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' });
-        const { svg } = await mermaid.render(`flow-${++renderCount}`, source);
+    renderMermaid(source)
+      .then((svg) => {
         if (!cancelled && ref.current) {
           ref.current.innerHTML = svg;
           setError('');

@@ -487,3 +487,160 @@ table.results .cell-text {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.docs {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.docs-nav {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  font-size: 14px;
+}
+.docs-nav h3:first-child {
+  margin-top: 0;
+}
+.docs-nav a {
+  display: block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.docs-nav a.active,
+.docs-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.docs-nav .toc {
+  list-style: none;
+  margin: 2px 0 6px 12px;
+  padding: 0 0 0 6px;
+  border-left: 1px solid var(--border);
+}
+.docs-nav .toc a {
+  padding: 2px 8px;
+  font-size: 13px;
+}
+.docs-nav > a.small {
+  margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-nav {
+    position: static;
+    max-height: none;
+  }
+  .docs-nav .toc {
+    display: none;
+  }
+}
+
+.doc {
+  padding: 24px 28px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.doc h1 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.doc h2 {
+  font-size: 20px;
+  margin: 32px 0 12px;
+}
+.doc h3 {
+  font-size: 16px;
+  color: var(--text);
+  margin: 24px 0 8px;
+}
+.doc h4 {
+  font-size: 15px;
+  margin: 20px 0 6px;
+}
+.doc :is(h1, h2, h3, h4) {
+  scroll-margin-top: 16px;
+}
+.doc p,
+.doc ul,
+.doc ol {
+  margin: 0 0 12px;
+}
+.doc li > ul,
+.doc li > ol {
+  margin: 4px 0;
+}
+.doc a {
+  color: var(--accent);
+}
+.doc code {
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.doc pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+.doc pre code {
+  background: none;
+  padding: 0;
+}
+.doc pre.mermaid {
+  max-height: 96px;
+  overflow: hidden;
+  opacity: 0.5;
+}
+.doc pre.mermaid.failed {
+  max-height: none;
+  opacity: 1;
+}
+.doc table {
+  margin: 0 0 16px;
+}
+.doc th,
+.doc td {
+  white-space: normal;
+  vertical-align: top;
+}
+.doc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.doc blockquote {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+.doc blockquote p:last-child {
+  margin: 0;
+}
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+.doc .diagram {
+  margin: 4px 0 18px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}

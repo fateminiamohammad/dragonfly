@@ -34,6 +34,7 @@ jobs:
             context: ui
             dockerfile: ui/Dockerfile
             target: runtime
+            build_contexts: docs=docs  # the Docs page bundles docs/
           - name: plugin-policy
             context: .
             dockerfile: plugins/example-grpc/Dockerfile
@@ -59,6 +60,7 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
           target: ${{ matrix.target }}
+          build-contexts: ${{ matrix.build_contexts }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

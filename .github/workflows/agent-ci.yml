@@ -1,0 +1,21 @@
+name: Local coding agent
+on:
+  push:
+    paths: ["agent/**", "backend/src/agent.controller.ts", "ui/src/agent.generated.ts", "sdk/typescript/src/agent.generated.ts", ".github/workflows/agent-ci.yml"]
+  pull_request:
+    paths: ["agent/**", "backend/src/agent.controller.ts", "ui/src/agent.generated.ts", "sdk/typescript/src/agent.generated.ts", ".github/workflows/agent-ci.yml"]
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python agent/contract.py --check
+      - run: python -m unittest discover -s agent
+      - run: node --check agent/vscode/extension.js
+      - run: python -m pip install ruff
+      - run: ruff check agent
