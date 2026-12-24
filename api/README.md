@@ -29,6 +29,27 @@ Atlas now follows dashboard Auto even under its earlier alias. Send
 request a plan explicitly. Forge always uses steps. The API receives no
 browser-tab settings, saved skills, tool grants or chat history.
 
+## SoftControl
+
+On the same Windows PC, use **Settings → AI provider → Dragonfly** and
+select `dragonfly-atlas` for chat and screen control. In SoftControl builds
+with this integration, provider ID `dragonfly` enables compact screen prompts
+and uses the connection settings above. Save the bearer key in the provider's
+encrypted settings. Use `atlas` in the switch list to start an individual
+task with Atlas while retaining a different main model. A failed secondary
+model can hand the run back to the main model. For Atlas-only operation,
+select it as the main model and disable switching.
+
+SoftControl sends a screenshot and the current controls with
+`workflow: "direct"` for Atlas. It checks the action schema and manages
+approval and input locally. Use approval for every action when trying a
+new site. Forge always plans internally. The three NA models require
+typed decisions and do not appear in the screen-agent list.
+
+Run `softctl models --provider dragonfly` to verify discovery. The companion
+project's README covers its offline Chromium test. No screen-control endpoint
+or input permission is added to the Dragonfly service.
+
 ## Start the service
 
 1. Install the .NET 10 SDK. Start [Unified Chat](../agent/README.md#unified-chat)

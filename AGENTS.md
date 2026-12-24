@@ -29,6 +29,9 @@ Preserve its probability outputs and non-autoregressive inference path.
   aliases in api/Models/ModelCatalog.cs aligned with the dashboard guide.
   Atlas follows chat Auto. Forge forces steps. Swift, Prism and Circuit
   use the default, candidate and software CPU checkpoints respectively.
+  [SoftControl](api/README.md#softcontrol) is a separate desktop client.
+  Keep Atlas direct image turns and the Core/NA discovery distinction
+  compatible. Screen actions and approvals belong to the client.
   Preserve every NA probability, including for Chat Completions.
   Keep inputs inline. Use agent/service_inputs.py for reader integration
   and validate file types and limits before extraction. Avoid any URL fetch.

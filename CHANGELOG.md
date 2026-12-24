@@ -5,6 +5,8 @@ All notable changes to this project. The plugin API (`dragonfly.plugins.api.API_
 ## [Unreleased]: v0.2.0
 
 ### Optional local assistant
+- Documented [SoftControl](api/README.md#softcontrol) setup for local
+  Atlas screen actions, model selection and approval.
 - Added a local [ASP.NET Core MVC API](api/README.md) for model discovery,
   streaming chat and [local uploads](api/README.md#images-and-documents).
   Atlas uses dashboard Auto steps, including for the `dragonfly-core` alias.

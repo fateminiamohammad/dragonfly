@@ -89,6 +89,8 @@ weights and independently labeled vision examples intact.
 Open [Connect an app](http://127.0.0.1:3213/#api) for the five IDs.
 [Atlas and Forge](../api/README.md#available-models) use the same adapter
 scores, image reader and planner as Core. Atlas selects steps automatically.
+The [SoftControl client](../api/README.md#softcontrol) requests a direct
+Atlas response for each screen and validates each action locally.
 Forge always plans and streams the final answer when requested. With images
 the first planned step inspects them, then passes observations forward.
 The NA form calls Swift (current), Prism (general trial) or Circuit (software

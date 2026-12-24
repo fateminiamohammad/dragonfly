@@ -10,7 +10,8 @@ You can compare an experimental NA checkpoint on the same input while keeping th
 Connect another application using the [ASP.NET Core MVC API](api/README.md)
 for local OpenAI-compatible streaming chat, [images and files](api/README.md#images-and-documents)
 and [NA decisions](api/README.md#na-decisions). Choose Atlas or Forge for
-Core, or Swift, Prism or Circuit for typed decisions. Core can select
+Core, or Swift, Prism or Circuit for typed decisions. See the
+[SoftControl setup](api/README.md#softcontrol) for browser tasks. Core can select
 [subject specialists](agent/README.md#specialist-routing) without changing the default.
 [Step-by-step workflows](agent/README.md#step-by-step-workflows) split
 complex goals, switch approved adapters on one base, and show each task,
